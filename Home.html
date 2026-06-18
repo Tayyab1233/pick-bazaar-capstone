@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickBazar - Groceries Delivered in 90 Minute</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+
+        /* CSS GRID LAYOUT - Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* NAVBAR using CSS Grid */
+        .navbar {
+            background-color: #fff;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-container {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #02b290;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .navbar-menu {
+            display: grid;
+            grid-auto-flow: column;
+            gap: 2rem;
+            justify-self: center;
+        }
+
+        .navbar-menu a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar-menu a:hover {
+            color: #02b290;
+        }
+
+        .navbar-buttons {
+            display: grid;
+            grid-auto-flow: column;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-login {
+            background-color: #02b290;
+            color: white;
+        }
+
+        .btn-signup {
+            background-color: #333;
+            color: white;
+        }
+
+        /* HERO SECTION using CSS Grid */
+        .hero-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            place-items: center;
+            text-align: center;
+            gap: 2rem;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .search-box {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box input {
+            padding: 1rem 1.5rem;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .search-box button {
+            background-color: #02b290;
+            color: white;
+            border: none;
+            padding: 0.7rem 2rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Floating Images */
+        /* .hero-images {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        } */
+
+        .hero-img {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-img-1 {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .hero-img-2 {
+            top: 20%;
+            right: 8%;
+            animation-delay: 0.5s;
+        }
+
+        .hero-img-3 {
+            bottom: 15%;
+            left: 10%;
+            animation-delay: 1s;
+        }
+
+        .hero-img-4 {
+            bottom: 20%;
+            right: 5%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* CSS CAROUSEL - Feature Cards */
+        .carousel-container {
+            margin: 3rem 0;
+            overflow: hidden;
+        }
+
+        .carousel {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-slide {
+            scroll-snap-align: start;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding: 0 10px;
+        }
+
+        .feature-card {
+            border-radius: 15px;
+            padding: 2rem;
+            color: white;
+            min-height: 180px;
+            display: grid;
+            align-content: space-between;
+        }
+
+        .feature-card-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .feature-card-2 {
+            background: linear-gradient(135deg, #66d9a2 0%, #02b290 100%);
+        }
+
+        .feature-card-3 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .feature-card button {
+            background-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            justify-self: start;
+            backdrop-filter: blur(10px);
+        }
+
+        /* MAIN LAYOUT using CSS Grid */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        /* SIDEBAR using CSS Grid */
+        .sidebar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .category-list {
+            display: grid;
+            gap: 0;
+        }
+
+        .category-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .category-item:last-child {
+            border-bottom: none;
+        }
+
+        .category-item:hover {
+            color: #02b290;
+            padding-left: 10px;
+        }
+
+        .category-item i {
+            color: #02b290;
+        }
+
+        .category-badge {
+            background-color: #ffd93d;
+            color: #333;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* PRODUCTS GRID using CSS Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ffd93d;
+            color: #333;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .product-image-container {
+            display: grid;
+            place-items: center;
+            height: 150px;
+            margin-bottom: 1rem;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .product-info {
+            display: grid;
+            gap: 0.3rem;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .product-weight {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .rating {
+            display: grid;
+            grid-auto-flow: column;
+            gap: 0.3rem;
+            justify-content: start;
+            align-items: center;
+        }
+
+        .rating i {
+            color: #ffd93d;
+            font-size: 0.8rem;
+        }
+
+        .rating span {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .product-footer {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #02b290;
+        }
+
+        .btn-cart {
+            background-color: #02b290;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: grid;
+            grid-auto-flow: column;
+            gap: 0.3rem;
+            align-items: center;
+            justify-self: end;
+            transition: background-color 0.3s;
+        }
+
+        .btn-cart:hover {
+            background-color: #029e7f;
+        }
+
+        /* Load More */
+        .load-more {
+            display: grid;
+            place-items: center;
+            margin: 3rem 0;
+        }
+
+        .btn-load-more {
+            background-color: #02b290;
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+
+
+        /* RESPONSIVE using CSS Grid */
+        @media (max-width: 1200px) {
+            .carousel-slide {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 968px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+
+            .navbar-menu {
+                display: none;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .carousel-slide {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .navbar-buttons {
+                justify-self: center;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Carousel Navigation Dots */
+        .carousel-dots {
+            display: grid;
+            grid-auto-flow: column;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #ddd;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .dot.active {
+            background-color: #02b290;
+        }
+
+        /* Menu Toggle for Mobile */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #333;
+        }
+
+        @media (max-width: 968px) {
+            .menu-toggle {
+                display: block;
+                justify-self: end;
+            }
+
+            .navbar-container {
+                grid-template-columns: auto 1fr;
+            }
+
+            .navbar-buttons {
+                grid-column: 1 / -1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR with CSS Grid -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="#" class="navbar-brand">
+                <i class="fas fa-shopping-basket"></i>
+                PickBazar
+            </a>
+
+            <div class="navbar-menu">
+                <a href="#">Shops</a>
+                <a href="#">Offers</a>
+                <a href="#">Contact</a>
+                <a href="#">Pages</a>
+            </div>
+
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="navbar-buttons">
+                <button class="btn btn-login">Join</button>
+                <button class="btn btn-signup">Become a Seller</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION with CSS Grid -->
+    <section class="hero-section">
+        
+        <div class="container">
+            <div class="hero-grid">
+                <h1 class="hero-title">Groceries Delivered in 90 Minute</h1>
+                <p class="hero-subtitle">Get your healthy foods & snacks delivered at your doorsteps all day everyday
+                </p>
+                <div class="search-box">
+                    <input type="text" placeholder="Search your products from here">
+                    <button><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CSS CAROUSEL - Feature Cards -->
+    <div class="container carousel-container">
+        <img src=""
+        <div class="carousel" id="featureCarousel">
+            <div class="carousel-slide">
+                <div class="feature-card feature-card-1">
+                    <h3>Express Delivery</h3>
+                    <button>Shop Now</button>
+                </div>
+                <div class="feature-card feature-card-2">
+                    <h3>Cash On Delivery</h3>
+                    <button>Shop Now</button>
+                </div>
+                <div class="feature-card feature-card-3">
+                    <h3>Gift Voucher</h3>
+                    <button>Shop Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-dots">
+            <span class="dot active"></span>
+        </div>
+    </div>
+
+    <!-- MAIN LAYOUT with CSS Grid -->
+    <div class="container">
+        <div class="main-layout">
+
+            <!-- SIDEBAR with CSS Grid -->
+            <aside class="sidebar">
+                <div class="category-list">
+                    <div class="category-item">
+                        <i class="fas fa-apple-alt"></i>
+                        <span>Fruits & Vegetables</span>
+                        <span class="category-badge">Hot</span>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-fish"></i>
+                        <span>Meat & Fish</span>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-cookie-bite"></i>
+                        <span>Snacks</span>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-cheese"></i>
+                        <span>Pet Care</span>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-home"></i>
+                        <span>Home & Cleaning</span>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-bread-slice"></i>
+                        <span>Dairy</span>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Cooking</span>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-mug-hot"></i>
+                        <span>Breakfast</span>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-wine-bottle"></i>
+                        <span>Beverage</span>
+                    </div>
+                    <div class="category-item">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>Health & Beauty</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- PRODUCTS GRID with CSS Grid -->
+            <main>
+                <div class="products-grid">
+
+                    <!-- Product 1 -->
+                    <div class="product-card">
+                        <span class="sale-badge">Sale</span>
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1553531889-e6cf4d692b1b?w=300&h=200&fit=crop"
+                                alt="Apples" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Apples</h3>
+                            <p class="product-weight">1 kg</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$3.00</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop"
+                                alt="Baby Spinach" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Baby Spinach</h3>
+                            <p class="product-weight">500g</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$2.50</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://pickbazar-react-rest.vercel.app/_next/image?url=https%3A%2F%2Fpickbazarlaravel.s3.ap-southeast-1.amazonaws.com%2F3%2Fblueberries.jpg&w=1920&q=75"
+                                alt="Blueberries" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Blueberries</h3>
+                            <p class="product-weight">250g</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$4.00</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="product-card">
+                        <span class="sale-badge">Sale</span>
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1566842600175-97dca489844f?w=300&h=200&fit=crop"
+                                alt="Brussels Sprout" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Brussels Sprout</h3>
+                            <p class="product-weight">500g</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.2</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$3.50</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 5 -->
+                    <div class="product-card">
+                        <span class="sale-badge">Sale</span>
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1587735243475-46d618568db4?w=300&h=200&fit=crop"
+                                alt="Celery Stick" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Celery Stick</h3>
+                            <p class="product-weight">300g</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <i class="far fa-star"></i>
+                                <span>3.5</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$1.50</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 6 -->
+                    <div class="product-card">
+                        <span class="sale-badge">Sale</span>
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=300&h=200&fit=crop"
+                                alt="Chamomile" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Chamomile</h3>
+                            <p class="product-weight">200g</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$2.30</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 7 -->
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=300&h=200&fit=crop"
+                                alt="Sweet Corn" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Sweet Corn</h3>
+                            <p class="product-weight">4 pieces</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$4.00</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 8 -->
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1622205313162-be1d5712a43f?w=300&h=200&fit=crop"
+                                alt="Cucumber" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Cucumber</h3>
+                            <p class="product-weight">1 kg</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$2.50</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 9 -->
+                    <div class="product-card">
+                        <span class="sale-badge">Sale</span>
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1580522154071-c6ca47684c7e?w=300&h=200&fit=crop"
+                                alt="Dates" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Dates</h3>
+                            <p class="product-weight">500g</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$5.00</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 10 -->
+                    <div class="product-card">
+                        <span class="sale-badge">Sale</span>
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1588165171080-c89acfa5ee83?w=300&h=200&fit=crop"
+                                alt="French Green Beans" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">French Green Beans</h3>
+                            <p class="product-weight">500g</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <i class="far fa-star"></i>
+                                <span>3.5</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$2.50</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 11 -->
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1590165482129-1b8b27698780?w=300&h=200&fit=crop"
+                                alt="Green Beans" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Green Beans</h3>
+                            <p class="product-weight">500g</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$2.80</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 12 -->
+                    <div class="product-card">
+                        <span class="sale-badge">Sale</span>
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1556801712-76c8eb07bbc9?w=300&h=200&fit=crop"
+                                alt="Lime" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Lime</h3>
+                            <p class="product-weight">500g</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$1.90</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <!-- Product 13 -->
+
+                    <div class="product-card">
+                        <span class="sale-badge">Sale</span>
+                        <div class="product-image-container">
+                            <img src="https://pickbazar-react-rest.vercel.app/_next/image?url=https%3A%2F%2Fpickbazarlaravel.s3.ap-southeast-1.amazonaws.com%2F191%2Fchicken_brest_ribcxo.jpg&w=1920&q=75"
+                                alt="chicken Breast" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Chickenbreast</h3>
+                            <p class="product-weight">500g</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$1.90</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 14 -->
+
+                    <div class="product-card">
+                        <span class="sale-badge">Sale</span>
+                        <div class="product-image-container">
+                            <img src="https://pickbazar-react-rest.vercel.app/_next/image?url=https%3A%2F%2Fpickbazarlaravel.s3.ap-southeast-1.amazonaws.com%2F192%2Fsteak_okxpjo.jpg&w=1920&q=75"
+                                alt="Beef Steak" class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Beaf Steak</h3>
+                            <p class="product-weight">50g</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$12.00</span>
+                            <button class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Load More -->
+                <div class="load-more">
+                    <button class="btn-load-more">Load More</button>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <script>
+        // Add to cart functionality
+        const cartButtons = document.querySelectorAll('.btn-cart');
+
+        cartButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                // Visual feedback
+                const originalHTML = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i><span>Added</span>';
+                this.style.backgroundColor = '#28a745';
+
+                setTimeout(() => {
+                    this.innerHTML = originalHTML;
+                    this.style.backgroundColor = '#02b290';
+                }, 1500);
+            });
+        });
+
+        // Load more functionality
+        document.querySelector('.btn-load-more').addEventListener('click', function () {
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+
+            setTimeout(() => {
+                this.innerHTML = 'Load More';
+            }, 1000);
+        });
+
+        // Category selection
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.addEventListener('click', function () {
+                document.querySelectorAll('.category-item').forEach(i => {
+                    i.style.fontWeight = 'normal';
+                });
+                this.style.fontWeight = '600';
+            });
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function () {
+            const menu = document.querySelector('.navbar-menu');
+            if (menu.style.display === 'grid') {
+                menu.style.display = 'none';
+            } else {
+                menu.style.display = 'grid';
+            }
+        });
+    </script>
+</body>
+
+</html>
